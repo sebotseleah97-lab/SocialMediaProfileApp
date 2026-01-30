@@ -1,0 +1,22 @@
+﻿@page
+@model IndexModel
+
+<div class="profile">
+    <img src="@Model.Profile.ImageUrl" alt="Profile Picture" />
+    <h2>@Model.Profile.Name</h2>
+    <p>@Model.Profile.Bio</p>
+</div>
+
+<hr />
+
+<h3>Posts</h3>
+
+@foreach (var post in Model.Posts)
+{
+    <div class="card">
+        <p>@post.Content</p>
+        <form method="post">
+            <button type="submit">❤️ Like (@post.Likes)</button>
+        </form>
+    </div>
+}
